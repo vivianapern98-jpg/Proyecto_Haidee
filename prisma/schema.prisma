@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model citas {
+  Cta_prikey     String           @id @db.VarChar(25)
+  Cta_fk_usu     String           @db.VarChar(20)
+  Cta_fk_tbj     String           @db.VarChar(20)
+  Cta_fk_est     String           @db.VarChar(20)
+  Cta_fechas     DateTime         @db.Date
+  Cta_inicio     DateTime         @db.Time(6)
+  Ct_finhora     DateTime?        @db.Time(6)
+  Ct_tlrc_mi     Int              @default(5)
+  Ct_HrLlega     DateTime?        @db.Time(6)
+  Ct_sbtotal     Decimal          @db.Decimal(10, 2)
+  pagada         Boolean          @default(false)
+  estados        estados          @relation(fields: [Cta_fk_est], references: [Est_prikey], onDelete: NoAction, onUpdate: NoAction)
+  trabajadores   trabajadores     @relation(fields: [Cta_fk_tbj], references: [Tbja_priky], onDelete: NoAction, onUpdate: NoAction)
+  usuarios       usuarios         @relation(fields: [Cta_fk_usu], references: [Usu_prikey], onDelete: NoAction, onUpdate: NoAction)
+  detalle_cita   detalle_cita[]
+  notificaciones notificaciones[]
+  pago_detalle   pago_detalle[]
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model detalle_cita {
+  Dct_prikey String    @id @db.VarChar(25)
+  Dct_fk_cta String    @db.VarChar(25)
+  Dct_Srv_fk String    @db.VarChar(20)
+  Dct_cntsrv Int       @default(1)
+  Dct_prcioU Decimal   @db.Decimal(10, 2)
+  Dct_subttl Decimal   @db.Decimal(10, 2)
+  servicios  servicios @relation(fields: [Dct_Srv_fk], references: [Srv_prikey], onDelete: NoAction, onUpdate: NoAction)
+  citas      citas     @relation(fields: [Dct_fk_cta], references: [Cta_prikey], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model estados {
+  Est_prikey    String          @id @db.VarChar(20)
+  Est_nombre    String          @db.VarChar(40)
+  citas         citas[]
+  pago_servicio pago_servicio[]
+  servicios     servicios[]
+  trabajadores  trabajadores[]
+  usuarios      usuarios[]
+}
+
+model metodos_pago {
+  Mpa_prikey   String         @id @db.VarChar(20)
+  Mpa_nombre   String         @db.VarChar(40)
+  pago_detalle pago_detalle[]
+}
+
+model monedas {
+  Mnd_prikey   String         @id @db.VarChar(15)
+  Mnd_nombre   String         @db.VarChar(30)
+  tasas_cambio tasas_cambio[]
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model notificaciones {
+  Noti_priky  String   @id @db.VarChar(25)
+  Noti_fkusu  String   @db.VarChar(20)
+  Noti_fkcta  String?  @db.VarChar(25)
+  tipo_notif  String?  @db.VarChar(30)
+  Noti_descri String
+  Noti_fecha  DateTime @default(now()) @db.Timestamp(6)
+  leida       Boolean  @default(false)
+  citas       citas?   @relation(fields: [Noti_fkcta], references: [Cta_prikey], onDelete: NoAction, onUpdate: NoAction)
+  usuarios    usuarios @relation(fields: [Noti_fkusu], references: [Usu_prikey], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model pago_detalle {
+  Pd_primkey    String        @id @db.VarChar(25)
+  Pd_fky_pse    String        @db.VarChar(25)
+  Pd_fky_cta    String        @db.VarChar(25)
+  Pd_pk_tasa    String        @db.VarChar(20)
+  Pd_fkey_mp    String        @db.VarChar(20)
+  Pd_subtotal   Decimal       @db.Decimal(10, 2)
+  metodos_pago  metodos_pago  @relation(fields: [Pd_fkey_mp], references: [Mpa_prikey], onDelete: NoAction, onUpdate: NoAction)
+  citas         citas         @relation(fields: [Pd_fky_cta], references: [Cta_prikey], onDelete: NoAction, onUpdate: NoAction)
+  pago_servicio pago_servicio @relation(fields: [Pd_fky_pse], references: [Pse_prikey], onDelete: NoAction, onUpdate: NoAction)
+  tasas_cambio  tasas_cambio  @relation(fields: [Pd_pk_tasa], references: [Tasa_priky], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model pago_servicio {
+  Pse_prikey   String         @id @db.VarChar(25)
+  Pse_fk_usu   String         @db.VarChar(20)
+  Pse_estado   String         @db.VarChar(20)
+  Pse_fechas   DateTime       @db.Timestamp(6)
+  Pse_horapg   DateTime       @db.Time(6)
+  Pse_monttl   Decimal        @db.Decimal(10, 2)
+  pago_detalle pago_detalle[]
+  estados      estados        @relation(fields: [Pse_estado], references: [Est_prikey], onDelete: NoAction, onUpdate: NoAction)
+  usuarios     usuarios       @relation(fields: [Pse_fk_usu], references: [Usu_prikey], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model roles {
+  Rol_prikey String     @id @db.VarChar(20)
+  Rol_nombre String     @db.VarChar(30)
+  usuarios   usuarios[]
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model servicios {
+  Srv_prikey     String         @id @db.VarChar(20)
+  Srv_fky_tp     String         @db.VarChar(20)
+  Srv_estado     String         @db.VarChar(20)
+  Svc_nombre     String         @db.VarChar(80)
+  Srv_descrp     String?
+  Srv_tiempo     Int
+  Svr_precio     Decimal        @db.Decimal(10, 2)
+  detalle_cita   detalle_cita[]
+  estados        estados        @relation(fields: [Srv_estado], references: [Est_prikey], onDelete: NoAction, onUpdate: NoAction)
+  tipos_servicio tipos_servicio @relation(fields: [Srv_fky_tp], references: [TP_prikey], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model tasas_cambio {
+  Tasa_priky   String         @id @db.VarChar(20)
+  Tasa_mndfk   String         @db.VarChar(15)
+  Tasa_valor   Decimal        @db.Decimal(14, 4)
+  Tasa_fecha   DateTime       @db.Date
+  pago_detalle pago_detalle[]
+  monedas      monedas        @relation(fields: [Tasa_mndfk], references: [Mnd_prikey], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model tipos_servicio {
+  TP_prikey String      @id @db.VarChar(20)
+  TP_nombre String      @db.VarChar(50)
+  servicios servicios[]
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model trabajadores {
+  Tbja_priky String    @id @db.VarChar(20)
+  Tbja_fkusu String    @unique @db.VarChar(20)
+  Tbja_estad String    @db.VarChar(20)
+  Tbja_espcl String    @db.VarChar(50)
+  Tbja_HrIni DateTime? @db.Time(6)
+  Tbja_HrFin DateTime? @db.Time(6)
+  citas      citas[]
+  estados    estados   @relation(fields: [Tbja_estad], references: [Est_prikey], onDelete: NoAction, onUpdate: NoAction)
+  usuarios   usuarios  @relation(fields: [Tbja_fkusu], references: [Usu_prikey], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model usuarios {
+  Usu_prikey     String           @id @db.VarChar(20)
+  Usu_rolefk     String           @db.VarChar(20)
+  Usu_estado     String           @db.VarChar(20)
+  Usu_cedula     String           @unique @db.VarChar(20)
+  Usu_nombre     String           @db.VarChar(30)
+  Usuapellid     String           @db.VarChar(30)
+  Usu_tlfono     String?          @db.VarChar(20)
+  Usu_correo     String?          @db.VarChar(60)
+  Usu_passwd     String           @db.VarChar(255)
+  Usu_creado     DateTime?        @default(now()) @db.Timestamp(6)
+  Usu_logins     DateTime?        @db.Timestamp(6)
+  Usu_update     DateTime?        @db.Timestamp(6)
+  citas          citas[]
+  notificaciones notificaciones[]
+  pago_servicio  pago_servicio[]
+  trabajadores   trabajadores?
+  estados        estados          @relation(fields: [Usu_estado], references: [Est_prikey], onDelete: NoAction, onUpdate: NoAction)
+  roles          roles            @relation(fields: [Usu_rolefk], references: [Rol_prikey], onDelete: NoAction, onUpdate: NoAction)
+}

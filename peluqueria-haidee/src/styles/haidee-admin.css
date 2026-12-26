@@ -1,0 +1,730 @@
+.theme-salon-admin {
+  --primary: #1d4ed8;
+  --primary-dark: #0f172a;
+  --primary-light: #e2e8f0;
+  --accent: #2563eb;
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.theme-salon-admin .container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.theme-salon-admin .admin-auth-gate {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg-page);
+}
+
+.theme-salon-admin .auth-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.theme-salon-admin .auth-badge-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--primary-dark);
+  color: #ffffff;
+  border: 2px solid var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  margin: 0 auto 12px;
+}
+
+.theme-salon-admin .auth-card h2 {
+  color: var(--primary-dark);
+  font-size: 1.4rem;
+}
+
+.theme-salon-admin .auth-desc {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+
+.theme-salon-admin .input-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.theme-salon-admin .input-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.theme-salon-admin .input-group input,
+.theme-salon-admin .input-group textarea,
+.theme-salon-admin .input-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: #ffffff;
+  outline: none;
+}
+
+.theme-salon-admin .input-group input:focus,
+.theme-salon-admin .input-group textarea:focus,
+.theme-salon-admin .input-group select:focus {
+  border-color: var(--primary);
+}
+
+.theme-salon-admin .auth-error {
+  color: #b91c1c;
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-height: 18px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.theme-salon-admin .auth-submit {
+  width: 100%;
+  justify-content: center;
+}
+
+.theme-salon-admin .admin-header {
+  background: var(--primary-dark);
+  border-bottom: 2px solid var(--primary);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  color: #ffffff;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-salon-admin .brand-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid #93c5fd;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+}
+
+.theme-salon-admin .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.theme-salon-admin .brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.theme-salon-admin .brand-sub {
+  font-size: 0.7rem;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.theme-salon-admin .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .period-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  border: 1px solid #475569;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  color: #ffffff;
+}
+
+.theme-salon-admin .period-filter select {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.theme-salon-admin .period-filter select option {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.theme-salon-admin .icon-btn {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-salon-admin .icon-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.theme-salon-admin .badge-count {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.theme-salon-admin .primary-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.theme-salon-admin .primary-btn:hover {
+  background: #1e40af;
+}
+
+.theme-salon-admin .full-width {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.theme-salon-admin main {
+  flex: 1;
+  padding: 28px 0 46px;
+}
+
+.theme-salon-admin .admin-nav-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  background: var(--bg-card);
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.theme-salon-admin .admin-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--primary-dark);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: 0.2s;
+}
+
+.theme-salon-admin .admin-tab-btn:hover {
+  background: var(--primary-light);
+}
+
+.theme-salon-admin .admin-tab-btn.active {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.theme-salon-admin .admin-section {
+  animation: fadeAdminSalon 0.2s ease;
+}
+
+@keyframes fadeAdminSalon {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.theme-salon-admin .dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .dashboard-top h1 {
+  color: var(--primary-dark);
+  font-size: 1.7rem;
+}
+
+.theme-salon-admin .subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+.theme-salon-admin .kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.theme-salon-admin .kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theme-salon-admin .kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-salon-admin .kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.theme-salon-admin .kpi-trend {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.theme-salon-admin .kpi-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.theme-salon-admin .kpi-label {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.theme-salon-admin .card-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.theme-salon-admin .card-box h3 {
+  color: var(--primary-dark);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-salon-admin .hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 4px 0 14px;
+}
+
+.theme-salon-admin .section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .pill-info {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.theme-salon-admin .process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.theme-salon-admin .process-card {
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theme-salon-admin .process-card.clickable {
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s;
+}
+
+.theme-salon-admin .process-card.clickable:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.theme-salon-admin .process-step {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.theme-salon-admin .process-card h4 {
+  font-size: 0.98rem;
+  color: var(--primary-dark);
+}
+
+.theme-salon-admin .process-metric {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.theme-salon-admin .process-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.theme-salon-admin .progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--primary-light);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.theme-salon-admin .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+  border-radius: 999px;
+}
+
+.theme-salon-admin .two-col-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+.theme-salon-admin .bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.theme-salon-admin .bar-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.theme-salon-admin .bar-row-top span:last-child {
+  color: var(--primary);
+}
+
+.theme-salon-admin .status-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.theme-salon-admin .status-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.theme-salon-admin .status-box strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--primary-dark);
+  margin: 4px 0;
+}
+
+.theme-salon-admin .status-box span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.theme-salon-admin .filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .filter-btn {
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--primary-dark);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-salon-admin .filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.theme-salon-admin .table-wrap {
+  overflow-x: auto;
+}
+
+.theme-salon-admin .admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.theme-salon-admin .admin-table th,
+.theme-salon-admin .admin-table td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-salon-admin .admin-table th {
+  background: var(--primary-dark);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.theme-salon-admin .badge-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.theme-salon-admin .status-done {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.theme-salon-admin .status-progress {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.theme-salon-admin .status-pending {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #94a3b8;
+}
+
+.theme-salon-admin .admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-salon-admin .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.theme-salon-admin .cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.theme-salon-admin .admin-item-card {
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-salon-admin .admin-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .action-mini-btn {
+  border: 1px solid var(--primary);
+  background: #ffffff;
+  color: var(--primary);
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-salon-admin .action-mini-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.theme-salon-admin .danger-mini-btn {
+  border: 1px solid var(--primary-dark);
+  background: #ffffff;
+  color: var(--primary-dark);
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-salon-admin .danger-mini-btn:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.theme-salon-admin .notif-alert-box {
+  background: #dbeafe;
+  border: 1.5px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theme-salon-admin .main-footer {
+  background: var(--primary-dark);
+  color: #e2e8f0;
+  padding: 14px 0;
+  margin-top: auto;
+  font-size: 0.84rem;
+  border-top: 2px solid var(--primary);
+}
+
+.theme-salon-admin .footer-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .theme-salon-admin .kpi-grid,
+  .theme-salon-admin .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .theme-salon-admin .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .theme-salon-admin .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .theme-salon-admin .admin-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-salon-admin .kpi-grid,
+  .theme-salon-admin .process-grid,
+  .theme-salon-admin .status-cards {
+    grid-template-columns: 1fr;
+  }
+}

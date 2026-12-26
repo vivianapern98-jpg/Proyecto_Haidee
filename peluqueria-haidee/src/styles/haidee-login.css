@@ -1,0 +1,199 @@
+.theme-haidee-auth {
+  --haidee-dark: #0f172a;
+  --haidee-blue: #2563eb;
+  --haidee-blue-hover: #1d4ed8;
+  --haidee-blue-soft: #e0e7ff;
+  --haidee-border: #1e40af;
+  --haidee-white: #f8fafc;
+  --haidee-text: #0f172a;
+  --haidee-muted: #475569;
+  --haidee-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
+
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+  color: var(--haidee-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+}
+
+.theme-haidee-auth .auth-wrapper {
+  width: 100%;
+  max-width: 430px;
+}
+
+.theme-haidee-auth .auth-card {
+  background: var(--haidee-white);
+  border-radius: 22px;
+  padding: 26px 24px;
+  border-top: 5px solid var(--haidee-blue);
+  box-shadow: var(--haidee-shadow);
+}
+
+.theme-haidee-auth .back-store-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--haidee-blue);
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.theme-haidee-auth .back-store-link:hover {
+  color: var(--haidee-blue-hover);
+  text-decoration: underline;
+}
+
+.theme-haidee-auth .auth-brand {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.theme-haidee-auth .auth-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--haidee-blue-soft);
+  padding: 3px;
+  border: 2px solid var(--haidee-border);
+  margin-bottom: 8px;
+}
+
+.theme-haidee-auth .auth-brand h1 {
+  font-size: 1.32rem;
+  color: var(--haidee-dark);
+  font-weight: 800;
+}
+
+.theme-haidee-auth .auth-brand p {
+  font-size: 0.85rem;
+  color: var(--haidee-muted);
+  margin-top: 2px;
+}
+
+.theme-haidee-auth .auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--haidee-blue-soft);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  gap: 4px;
+}
+
+.theme-haidee-auth .auth-tab {
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--haidee-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-haidee-auth .auth-tab.active {
+  background: var(--haidee-dark);
+  color: var(--haidee-white);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
+}
+
+.theme-haidee-auth .input-group {
+  margin-bottom: 14px;
+}
+
+.theme-haidee-auth .input-group label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--haidee-dark);
+  margin-bottom: 5px;
+}
+
+.theme-haidee-auth .input-group input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  color: var(--haidee-text);
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-haidee-auth .input-group input:focus {
+  border-color: var(--haidee-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.theme-haidee-auth .auth-submit-btn {
+  width: 100%;
+  border: none;
+  background: var(--haidee-blue);
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 11px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  transition: background 0.2s ease;
+}
+
+.theme-haidee-auth .auth-submit-btn:hover {
+  background: var(--haidee-blue-hover);
+}
+
+.theme-haidee-auth .auth-switch-hint {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--haidee-muted);
+  margin-top: 14px;
+}
+
+.theme-haidee-auth .link-btn {
+  border: none;
+  background: transparent;
+  color: var(--haidee-blue);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.theme-haidee-auth .auth-message {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-height: 20px;
+}
+
+.theme-haidee-auth .auth-footer-links {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+.theme-haidee-auth .auth-footer-links a {
+  color: var(--haidee-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.theme-haidee-auth .auth-footer-links a:hover {
+  text-decoration: underline;
+}

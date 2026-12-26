@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==================== TOAST ==================== */
+.app-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: translateY(8px);
+  z-index: 1200;
+  max-width: min(90vw, 440px);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.app-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.app-toast--haidee {
+  background: #0f172a;
+  border: 1px solid #1d4ed8;
+}
+
+/* ==================== SHARED MODALS ==================== */
+.shared-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 1100;
+  animation: sharedFadeIn 0.18s ease;
+}
+
+@keyframes sharedFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.shared-modal-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 18px;
+  padding: 24px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.shared-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: #f1f5f9;
+  color: #0f172a;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shared-modal-close:hover {
+  background: #e2e8f0;
+}
+
+.shared-modal-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  padding-right: 28px;
+}
+
+.shared-modal-text {
+  color: #475569;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.shared-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shared-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: 0.18s;
+}
+
+.shared-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shared-btn--ghost {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.shared-btn--ghost:hover {
+  background: #e2e8f0;
+}
+
+.shared-btn--danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.shared-btn--danger:hover {
+  background: #b91c1c;
+}
+
+.shared-btn--primary {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.shared-btn--primary:hover {
+  background: #1e40af;
+}
+
+/* ==================== ROUTE LOADING & MISC ==================== */
+.route-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.demo-notice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-top: 10px;
+  line-height: 1.35;
+}
